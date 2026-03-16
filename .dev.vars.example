@@ -1,0 +1,7 @@
+# Trello API Key from your Power-Up registration
+# https://trello.com/power-ups/admin
+TRELLO_API_KEY=your-trello-api-key-here
+
+# Random 32-byte hex string for encrypting OAuth cookies
+# Generate with: openssl rand -hex 32
+COOKIE_ENCRYPTION_KEY=your-cookie-encryption-key-here

@@ -1,0 +1,27 @@
+{
+  "name": "mcpfortrello",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public Trello MCP server at mcpfortrello.com",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^0.3.0",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "agents": "^0.0.95",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250312.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.0",
+    "wrangler": "^4.14.0"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@10.31.0"
+}
