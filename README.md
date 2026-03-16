@@ -4,7 +4,7 @@ A public [Model Context Protocol](https://modelcontextprotocol.io) server that c
 
 ## Connect to Claude
 
-1. In Claude, go to **Settings → Connectors → Add MCP Server**
+1. In Claude, go to **Settings → Connectors → Add Custom Connector**
 2. Enter: `https://mcpfortrello.com/mcp`
 3. Authorize with your Trello account
 4. Done — Claude can now manage your Trello boards
