@@ -30,7 +30,7 @@ const LANDING_HTML = `<!DOCTYPE html>
 <div class="steps">
 <h2>How to connect</h2>
 <ol>
-  <li>In Claude, go to <strong>Settings → Connectors → Add MCP Server</strong></li>
+  <li>In Claude, go to <strong>Settings → Connectors → Add Custom Connector</strong></li>
   <li>Enter this URL:<br><code class="url">https://mcpfortrello.com/mcp</code></li>
   <li>Authorize with your Trello account when prompted</li>
   <li>Start using Trello from Claude!</li>
