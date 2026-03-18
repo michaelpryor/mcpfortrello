@@ -1,3 +1,5 @@
+const USER_AGENT = "mcpfortrello/1.0.0 (+https://mcpfortrello.com)";
+
 export class TrelloClient {
   private apiKey: string;
   private token: string;
@@ -16,7 +18,9 @@ export class TrelloClient {
     const searchParams = new URLSearchParams(params);
     const separator = searchParams.toString() ? "&" : "";
     const url = `${this.baseUrl}${path}?${this.authParams()}${separator}${searchParams.toString()}`;
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      headers: { "User-Agent": USER_AGENT },
+    });
     if (!response.ok) {
       const body = await response.text();
       throw new TrelloApiError(response.status, body, path);
@@ -28,7 +32,10 @@ export class TrelloClient {
     const url = `${this.baseUrl}${path}?${this.authParams()}`;
     const response = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "User-Agent": USER_AGENT,
+      },
       body: JSON.stringify(body),
     });
     if (!response.ok) {
@@ -42,7 +49,10 @@ export class TrelloClient {
     const url = `${this.baseUrl}${path}?${this.authParams()}`;
     const response = await fetch(url, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "User-Agent": USER_AGENT,
+      },
       body: JSON.stringify(body),
     });
     if (!response.ok) {
@@ -54,7 +64,10 @@ export class TrelloClient {
 
   async delete(path: string): Promise<void> {
     const url = `${this.baseUrl}${path}?${this.authParams()}`;
-    const response = await fetch(url, { method: "DELETE" });
+    const response = await fetch(url, {
+      method: "DELETE",
+      headers: { "User-Agent": USER_AGENT },
+    });
     if (!response.ok) {
       const text = await response.text();
       throw new TrelloApiError(response.status, text, path);
