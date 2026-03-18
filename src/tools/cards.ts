@@ -31,7 +31,7 @@ export function registerCardTools(server: McpServer, client: TrelloClient): void
     { card_id: z.string().describe("The card ID") },
     async ({ card_id }) => {
       const card = await client.get(`/cards/${card_id}`, {
-        fields: "id,name,desc,closed,idList,idBoard,url,pos,due,start,dueComplete,labels,idMembers,cardRole",
+        fields: "id,name,desc,closed,idList,idBoard,url,pos,due,start,dueComplete,labels,idMembers,cardRole,cover",
         members: "true",
         member_fields: "id,fullName,username",
         checklists: "all",
@@ -95,6 +95,37 @@ export function registerCardTools(server: McpServer, client: TrelloClient): void
         if (value !== undefined) body[key] = value;
       }
       const card = await client.put(`/cards/${card_id}`, body);
+      return { content: [{ type: "text" as const, text: JSON.stringify(card, null, 2) }] };
+    },
+  );
+
+  server.tool(
+    "set_card_cover",
+    "Set or remove a card's cover image or color",
+    {
+      card_id: z.string().describe("The card ID"),
+      idAttachment: z.string().optional().describe("Attachment ID to use as cover image (use get_attachments to find IDs)"),
+      color: z.enum(["yellow", "purple", "blue", "red", "green", "orange", "black", "sky", "pink", "lime"]).optional()
+        .describe("Solid color cover (alternative to attachment)"),
+      size: z.enum(["normal", "full"]).optional().default("full")
+        .describe("Cover size: 'normal' shows header only, 'full' shows full image"),
+      brightness: z.enum(["light", "dark"]).optional()
+        .describe("Text brightness on cover. Auto-detected if omitted"),
+      remove: z.boolean().optional().describe("Set to true to remove the cover entirely"),
+    },
+    async ({ card_id, idAttachment, color, size, brightness, remove }) => {
+      if (remove) {
+        const card = await client.put(`/cards/${card_id}`, { cover: { idAttachment: "", color: "", size: "normal", brightness: "light" } });
+        return { content: [{ type: "text" as const, text: `Cover removed from card ${card_id}` }] };
+      }
+      if (!idAttachment && !color) {
+        return { content: [{ type: "text" as const, text: "Provide either idAttachment or color" }], isError: true };
+      }
+      const cover: Record<string, unknown> = { size };
+      if (idAttachment) cover.idAttachment = idAttachment;
+      if (color) cover.color = color;
+      if (brightness) cover.brightness = brightness;
+      const card = await client.put(`/cards/${card_id}`, { cover });
       return { content: [{ type: "text" as const, text: JSON.stringify(card, null, 2) }] };
     },
   );

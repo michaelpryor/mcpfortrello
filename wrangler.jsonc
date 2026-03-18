@@ -4,6 +4,11 @@
   "compatibility_date": "2025-04-01",
   "compatibility_flags": ["nodejs_compat"],
 
+  // Workers Observability — persistent logs, errors, and traces in the dashboard
+  "observability": {
+    "enabled": true
+  },
+
   // Custom domain routing — all traffic goes through Cloudflare WAF
   "routes": [{ "pattern": "mcpfortrello.com/*", "zone_name": "mcpfortrello.com" }],
 
