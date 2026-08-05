@@ -63,8 +63,8 @@ cp .dev.vars.example .dev.vars
 # Fill in your values
 pnpm dev
 
-# Deploy
-pnpm deploy
+# Deploy (note: `pnpm run deploy` — plain `pnpm deploy` hits pnpm's own subcommand)
+pnpm run deploy
 ```
 
 ### Configuration

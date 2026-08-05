@@ -21,7 +21,7 @@ pnpm install
 pnpm dev          # wrangler dev on localhost:8787
 pnpm typecheck    # tsc --noEmit
 pnpm test         # vitest
-pnpm deploy       # wrangler deploy
+pnpm run deploy   # wrangler deploy — plain `pnpm deploy` hits pnpm's own subcommand and fails
 ```
 
 ## Secrets
