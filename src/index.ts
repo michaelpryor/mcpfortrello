@@ -21,24 +21,36 @@ const LANDING_HTML = `<!DOCTYPE html>
   a{color:#00d4aa}
   .steps{margin:24px 0}
   .steps li{margin:12px 0}
+  .notice{border:1px solid #00d4aa;border-radius:8px;padding:16px 20px;margin:28px 0;background:#20203c}
+  .notice p{margin:0}
+  .legacy{margin-top:40px;padding-top:24px;border-top:1px solid #2a2a4e;color:#888;font-size:15px}
+  .legacy code{background:#242440;color:#888;font-size:14px}
   .footer{margin-top:40px;color:#666;font-size:14px}
 </style>
 </head><body>
 <h1>MCP for Trello</h1>
-<p class="subtitle">Connect Claude to your Trello boards</p>
+<p class="subtitle">Trello has an official MCP server now — use that one.</p>
+
+<div class="notice">
+<p>Atlassian shipped a first-party Trello MCP server. It's built and maintained by Trello, which makes it the better choice for new setups. This project is no longer the recommended way to connect Trello to an AI assistant.</p>
+</div>
 
 <div class="steps">
 <h2>How to connect</h2>
 <ol>
   <li>In Claude, go to <strong>Settings → Connectors → Add Custom Connector</strong></li>
-  <li>Enter this URL:<br><code class="url">https://mcpfortrello.com/mcp</code></li>
-  <li>Authorize with your Trello account when prompted</li>
-  <li>Start using Trello from Claude!</li>
+  <li>Enter this URL:<br><code class="url">https://mcp.trello.com/v1</code></li>
+  <li>Authorize the Trello workspace you want to give access to</li>
 </ol>
+<p>Setup for other clients is covered in <a href="https://support.atlassian.com/trello/docs/connect-trello-to-ai-assistants-with-trello-mcp/">Trello's MCP documentation</a>.</p>
 </div>
 
-<h2>What can it do?</h2>
-<p>Full Trello API access — boards, lists, cards, labels, comments, checklists, attachments, custom fields, search, and more. 43 tools total.</p>
+<h2>What you get</h2>
+<p>OAuth 2.0 with workspace-scoped access, on every Trello plan. Works with Claude, ChatGPT, Cursor, VS Code, and Gemini CLI. Two things worth knowing up front: each connection covers a single workspace, and your assistant can archive cards and lists but can't permanently delete them.</p>
+
+<div class="legacy">
+<p>This server is still running. Existing connections to <code>https://mcpfortrello.com/mcp</code> keep working, and no shutdown date is set.</p>
+</div>
 
 <div class="footer">
   <p>Open source: <a href="https://github.com/michaelpryor/mcpfortrello">github.com/michaelpryor/mcpfortrello</a></p>
