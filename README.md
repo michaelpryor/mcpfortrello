@@ -2,12 +2,19 @@
 
 A public [Model Context Protocol](https://modelcontextprotocol.io) server that connects Claude to Trello. Hosted at **mcpfortrello.com**.
 
-## Connect to Claude
+> **Trello has an official MCP server now.** Atlassian ships a first-party server at
+> `https://mcp.trello.com/v1`. It's the better choice for new setups. This project
+> predates it and is no longer the recommended way to connect Trello to an AI assistant.
+
+## Connect to Trello
 
 1. In Claude, go to **Settings → Connectors → Add Custom Connector**
-2. Enter: `https://mcpfortrello.com/mcp`
-3. Authorize with your Trello account
-4. Done — Claude can now manage your Trello boards
+2. Enter: `https://mcp.trello.com/v1`
+3. Authorize the Trello workspace you want to give access to
+
+Setup for other clients is covered in [Trello's MCP documentation](https://support.atlassian.com/trello/docs/connect-trello-to-ai-assistants-with-trello-mcp/).
+
+Existing connections to `https://mcpfortrello.com/mcp` keep working and no shutdown date is set. The rest of this README documents that server, which remains MIT-licensed and self-hostable.
 
 ## Tools (43)
 
