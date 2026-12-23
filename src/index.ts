@@ -49,7 +49,7 @@ const LANDING_HTML = `<!DOCTYPE html>
 <p>OAuth 2.0 with workspace-scoped access, on every Trello plan. Works with Claude, ChatGPT, Cursor, VS Code, and Gemini CLI. Two things worth knowing up front: each connection covers a single workspace, and your assistant can archive cards and lists but can't permanently delete them.</p>
 
 <div class="legacy">
-<p>This server is still running. Existing connections to <code>https://mcpfortrello.com/mcp</code> keep working, and no shutdown date is set.</p>
+<p>This server is still running. Existing connections to <code>https://mcpfortrello.com/mcp</code> keep working. mcpfortrello.com shuts down on March 15, 2027. Trello now has an official MCP server at <a href="https://mcp.trello.com/v1">https://mcp.trello.com/v1</a>.</p>
 </div>
 
 <div class="footer">

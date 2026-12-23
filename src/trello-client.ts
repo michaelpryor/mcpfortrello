@@ -1,11 +1,12 @@
 export class TrelloClient {
   private apiKey: string;
   private token: string;
-  private baseUrl = "https://api.trello.com/1";
+  private baseUrl: string;
 
-  constructor(apiKey: string, token: string) {
+  constructor(apiKey: string, token: string, baseUrl = "https://api.trello.com/1") {
     this.apiKey = apiKey;
     this.token = token;
+    this.baseUrl = baseUrl;
   }
 
   private authParams(): string {
