@@ -22,15 +22,12 @@ import {
 } from "./shutdown-notice.js";
 
 export class TrelloMCPAgent extends McpAgent<Env, unknown, TrelloProps> {
-  server = new McpServer(
-    {
-      name: "MCP for Trello",
-      version: "1.0.0",
-    },
-    {
-      instructions: SHUTDOWN_NOTICE,
-    },
-  );
+  server = new McpServer({
+    name: "MCP for Trello",
+    version: "1.0.0",
+  }, {
+    instructions: SHUTDOWN_NOTICE,
+  });
 
   private noticeGate = new SessionNoticeGate(this.ctx.storage);
 
@@ -52,11 +49,7 @@ export class TrelloMCPAgent extends McpAgent<Env, unknown, TrelloProps> {
       return;
     }
 
-    const client = new TrelloClient(
-      props.trelloApiKey,
-      props.trelloToken,
-      this.env.TRELLO_API_BASE,
-    );
+    const client = new TrelloClient(props.trelloApiKey, props.trelloToken);
 
     registerBoardTools(this.server, client);
     registerListTools(this.server, client);

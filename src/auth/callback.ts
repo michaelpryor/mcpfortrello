@@ -91,9 +91,8 @@ export async function handleCallbackComplete(
   await env.OAUTH_KV.delete(`oauth_req:${state}`);
 
   // Verify the Trello token works by fetching the user's profile
-  const trelloApiBase = env.TRELLO_API_BASE ?? "https://api.trello.com/1";
   const memberResponse = await fetch(
-    `${trelloApiBase}/members/me?key=${encodeURIComponent(env.TRELLO_API_KEY)}&token=${encodeURIComponent(token)}`,
+    `https://api.trello.com/1/members/me?key=${encodeURIComponent(env.TRELLO_API_KEY)}&token=${encodeURIComponent(token)}`,
   );
   if (!memberResponse.ok) {
     return new Response("Invalid Trello token", { status: 400 });

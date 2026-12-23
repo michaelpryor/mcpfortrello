@@ -18,7 +18,7 @@ export async function handleAuthorize(
   });
 
   // Build the Trello authorization URL
-  const trelloAuthUrl = new URL(env.TRELLO_AUTHORIZE_URL ?? "https://trello.com/1/authorize");
+  const trelloAuthUrl = new URL("https://trello.com/1/authorize");
   trelloAuthUrl.searchParams.set("key", env.TRELLO_API_KEY);
   trelloAuthUrl.searchParams.set("name", "MCP for Trello");
   trelloAuthUrl.searchParams.set("scope", "read,write");

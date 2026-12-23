@@ -5,8 +5,3 @@ TRELLO_API_KEY=your-trello-api-key-here
 # Random 32-byte hex string for encrypting OAuth cookies
 # Generate with: openssl rand -hex 32
 COOKIE_ENCRYPTION_KEY=your-cookie-encryption-key-here
-
-# Optional local-only overrides for a mock Trello server.
-# Leave unset in production so the Worker keeps calling trello.com.
-# TRELLO_API_BASE=http://127.0.0.1:8799/1
-# TRELLO_AUTHORIZE_URL=http://127.0.0.1:8799/1/authorize
