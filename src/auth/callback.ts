@@ -38,9 +38,12 @@ function callbackPageHtml(scriptHash: string): string {
 <meta charset="utf-8">
 <title>MCP for Trello - Authorizing</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${scriptHash}'; connect-src 'self'; style-src 'unsafe-inline'">
-<style>body{font-family:system-ui;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;background:#1a1a2e;color:#e0e0e0}#status{font-size:18px;text-align:center;padding:40px}</style>
+<style>body{font-family:system-ui;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;background:#1a1a2e;color:#e0e0e0}#status{font-size:18px;text-align:center;padding:40px}.notice{max-width:520px;margin:24px auto 0;padding:0 20px;color:#888;font-size:14px;line-height:1.5;text-align:center}</style>
 </head><body>
+<div>
 <div id="status">Processing authorization...</div>
+<p class="notice">mcpfortrello.com shuts down on March 15, 2027. Trello now has an official MCP server at https://mcp.trello.com/v1.</p>
+</div>
 <script>${CALLBACK_SCRIPT}</script>
 </body></html>`;
 }

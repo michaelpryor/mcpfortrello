@@ -14,7 +14,7 @@ A public [Model Context Protocol](https://modelcontextprotocol.io) server that c
 
 Setup for other clients is covered in [Trello's MCP documentation](https://support.atlassian.com/trello/docs/connect-trello-to-ai-assistants-with-trello-mcp/).
 
-Existing connections to `https://mcpfortrello.com/mcp` keep working and no shutdown date is set. The rest of this README documents that server, which remains MIT-licensed and self-hostable.
+Existing connections to `https://mcpfortrello.com/mcp` keep working. mcpfortrello.com shuts down on March 15, 2027. Trello now has an official MCP server at `https://mcp.trello.com/v1`. The rest of this README documents that server, which remains MIT-licensed and self-hostable.
 
 ## Tools (43)
 

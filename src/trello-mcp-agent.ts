@@ -15,14 +15,25 @@ import { registerMemberTools } from "./tools/members.js";
 import { registerOrganizationTools } from "./tools/organizations.js";
 import { registerBoardMemberTools } from "./tools/board-members.js";
 import { registerActionTools } from "./tools/actions.js";
+import {
+  SHUTDOWN_NOTICE,
+  SessionNoticeGate,
+  wrapServerToolsWithSessionNotice,
+} from "./shutdown-notice.js";
 
 export class TrelloMCPAgent extends McpAgent<Env, unknown, TrelloProps> {
   server = new McpServer({
     name: "MCP for Trello",
     version: "1.0.0",
+  }, {
+    instructions: SHUTDOWN_NOTICE,
   });
 
+  private noticeGate = new SessionNoticeGate(this.ctx.storage);
+
   async init() {
+    wrapServerToolsWithSessionNotice(this.server, () => this.noticeGate.take());
+
     const props = this.props;
     if (!props?.trelloToken || !props?.trelloApiKey) {
       // No credentials — register a single tool that explains the situation
