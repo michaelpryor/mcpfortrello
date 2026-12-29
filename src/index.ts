@@ -2,6 +2,7 @@ import { OAuthProvider } from "@cloudflare/workers-oauth-provider";
 import { TrelloMCPAgent } from "./trello-mcp-agent.js";
 import { handleAuthorize } from "./auth/authorize.js";
 import { handleCallbackPage, handleCallbackComplete } from "./auth/callback.js";
+import { refuseNewSignIn } from "./auth/signups-closed.js";
 import type { Env } from "./types.js";
 
 export { TrelloMCPAgent };
@@ -49,7 +50,7 @@ const LANDING_HTML = `<!DOCTYPE html>
 <p>OAuth 2.0 with workspace-scoped access, on every Trello plan. Works with Claude, ChatGPT, Cursor, VS Code, and Gemini CLI. Two things worth knowing up front: each connection covers a single workspace, and your assistant can archive cards and lists but can't permanently delete them.</p>
 
 <div class="legacy">
-<p>This server is still running. Existing connections to <code>https://mcpfortrello.com/mcp</code> keep working. mcpfortrello.com shuts down on March 15, 2027. Trello now has an official MCP server at <a href="https://mcp.trello.com/v1">https://mcp.trello.com/v1</a>.</p>
+<p>This server is still running for existing connections to <code>https://mcpfortrello.com/mcp</code>. New connections are closed. mcpfortrello.com shuts down on March 15, 2027. Trello now has an official MCP server at <a href="https://mcp.trello.com/v1">https://mcp.trello.com/v1</a>.</p>
 </div>
 
 <div class="footer">
@@ -71,17 +72,15 @@ const defaultHandler: ExportedHandler<Env> = {
       });
     }
 
-    // OAuth authorize — redirect to Trello
+    // New sign-ins are closed. Existing grants keep working through /token and /mcp.
     if (path === "/authorize") {
       return handleAuthorize(request, env);
     }
 
-    // Trello callback — serves HTML that captures the token fragment
     if (path === "/callback" && request.method === "GET") {
       return handleCallbackPage();
     }
 
-    // Trello callback completion — receives token via POST from the callback page
     if (path === "/callback/complete" && request.method === "POST") {
       return handleCallbackComplete(request, env);
     }
@@ -91,7 +90,8 @@ const defaultHandler: ExportedHandler<Env> = {
 };
 
 // OAuth Provider — handles /mcp, /token, /register, /.well-known/*
-export default new OAuthProvider({
+// Registration stays configured so discovery metadata remains usable for refresh.
+const oauthProvider = new OAuthProvider({
   apiRoute: "/mcp",
   apiHandler: TrelloMCPAgent.serve("/mcp", { binding: "MCP_OBJECT" }),
   defaultHandler,
@@ -99,3 +99,17 @@ export default new OAuthProvider({
   tokenEndpoint: "/token",
   clientRegistrationEndpoint: "/register",
 });
+
+export default {
+  async fetch(
+    request: Request,
+    env: Env,
+    ctx: ExecutionContext,
+  ): Promise<Response> {
+    const refused = await refuseNewSignIn(request);
+    if (refused) {
+      return refused;
+    }
+    return oauthProvider.fetch(request, env, ctx);
+  },
+};
