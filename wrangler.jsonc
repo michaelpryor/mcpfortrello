@@ -22,14 +22,20 @@
     { "binding": "OAUTH_KV", "id": "597094ddcd364f0a96c98522a3b1a485" }
   ],
 
-  // Durable Object for MCP sessions (McpAgent)
+  // Durable Object for MCP sessions (McpAgent).
+  // v2 moves sessions to a fresh namespace and permanently deletes the previous one.
   "durable_objects": {
     "bindings": [
-      { "name": "MCP_OBJECT", "class_name": "TrelloMCPAgent" }
+      { "name": "MCP_OBJECT", "class_name": "TrelloMCPAgentV2" }
     ]
   },
   "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["TrelloMCPAgent"] }
+    { "tag": "v1", "new_sqlite_classes": ["TrelloMCPAgent"] },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["TrelloMCPAgentV2"],
+      "deleted_classes": ["TrelloMCPAgent"]
+    }
   ],
 
   // CPU time limit per request (prevents runaway execution)

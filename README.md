@@ -57,6 +57,7 @@ npx wrangler kv namespace create OAUTH_KV
 # Set secrets
 npx wrangler secret put TRELLO_API_KEY
 npx wrangler secret put COOKIE_ENCRYPTION_KEY  # openssl rand -hex 32
+npx wrangler secret put SESSION_STORAGE_KEY    # openssl rand -hex 32
 
 # Local development
 cp .dev.vars.example .dev.vars
@@ -75,8 +76,9 @@ Update `wrangler.jsonc` with your domain and KV namespace ID. Set `workers_dev: 
 
 - **Cloudflare Workers** with OAuth 2.1 via `@cloudflare/workers-oauth-provider`
 - **McpAgent** Durable Object for MCP sessions (hibernates between requests)
+- MCP sessions are kept for 7 days after the last request, then their stored data is deleted
 - OAuth 2.1 for MCP auth, bridging to Trello's `/1/authorize` token flow
-- Trello credentials encrypted in OAuth grant props
+- Trello credentials encrypted in OAuth grant props and sealed again in session storage
 
 ## License
 

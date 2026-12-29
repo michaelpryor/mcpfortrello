@@ -36,6 +36,8 @@ Local development: copy `.dev.vars.example` to `.dev.vars` and fill in values.
 
 - `src/index.ts` — OAuthProvider config, landing page, route handlers
 - `src/trello-mcp-agent.ts` — McpAgent DO, registers all tools
+- `src/mcp-handler.ts` — MCP HTTP handler with session retention checks
+- `src/session-retention.ts` — session idle TTL and storage helpers
 - `src/trello-client.ts` — Typed Trello REST API client
 - `src/auth/` — OAuth authorize + Trello callback handlers
 - `src/tools/` — 13 tool modules, ~43 tools total

@@ -1,10 +1,11 @@
 import { OAuthProvider } from "@cloudflare/workers-oauth-provider";
-import { TrelloMCPAgent } from "./trello-mcp-agent.js";
+import { TrelloMCPAgentV2 } from "./trello-mcp-agent.js";
+import { mcpApiHandler } from "./mcp-handler.js";
 import { handleAuthorize } from "./auth/authorize.js";
 import { handleCallbackPage, handleCallbackComplete } from "./auth/callback.js";
 import type { Env } from "./types.js";
 
-export { TrelloMCPAgent };
+export { TrelloMCPAgentV2 };
 
 // Landing page HTML
 const LANDING_HTML = `<!DOCTYPE html>
@@ -93,7 +94,7 @@ const defaultHandler: ExportedHandler<Env> = {
 // OAuth Provider — handles /mcp, /token, /register, /.well-known/*
 export default new OAuthProvider({
   apiRoute: "/mcp",
-  apiHandler: TrelloMCPAgent.serve("/mcp", { binding: "MCP_OBJECT" }),
+  apiHandler: mcpApiHandler,
   defaultHandler,
   authorizeEndpoint: "/authorize",
   tokenEndpoint: "/token",

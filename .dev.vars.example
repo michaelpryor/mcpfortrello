@@ -5,3 +5,7 @@ TRELLO_API_KEY=your-trello-api-key-here
 # Random 32-byte hex string for encrypting OAuth cookies
 # Generate with: openssl rand -hex 32
 COOKIE_ENCRYPTION_KEY=your-cookie-encryption-key-here
+
+# Random 32-byte hex string for sealing credentials in MCP session storage
+# Generate with: openssl rand -hex 32
+SESSION_STORAGE_KEY=your-session-storage-key-here
