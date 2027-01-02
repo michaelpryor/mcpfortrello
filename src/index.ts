@@ -100,16 +100,46 @@ const oauthProvider = new OAuthProvider({
   clientRegistrationEndpoint: "/register",
 });
 
+async function handleFetch(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext,
+): Promise<Response> {
+  const refused = await refuseNewSignIn(request);
+  if (refused) {
+    return refused;
+  }
+  return oauthProvider.fetch(request, env, ctx);
+}
+
 export default {
   async fetch(
     request: Request,
     env: Env,
     ctx: ExecutionContext,
   ): Promise<Response> {
-    const refused = await refuseNewSignIn(request);
-    if (refused) {
-      return refused;
+    const response = await handleFetch(request, env, ctx);
+    // WebSocket upgrades cannot be reconstructed as a normal Response.
+    if (response.status === 101 || (response as Response & { webSocket?: unknown }).webSocket) {
+      return response;
     }
-    return oauthProvider.fetch(request, env, ctx);
+    const secured = new Response(response.body, response);
+    const defaults: Record<string, string> = {
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "X-Frame-Options": "DENY",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    };
+    const type = (response.headers.get("Content-Type") ?? "").toLowerCase();
+    if (type.startsWith("text/html")) {
+      defaults["Content-Security-Policy"] = "frame-ancestors 'none'";
+      defaults["Content-Security-Policy-Report-Only"] =
+        "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+    } else {
+      defaults["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'";
+    }
+    for (const [name, value] of Object.entries(defaults)) {
+      if (!secured.headers.has(name)) secured.headers.set(name, value);
+    }
+    return secured;
   },
 };
